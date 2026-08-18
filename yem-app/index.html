@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en, fr, es, de, zh, ja, ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Yem</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: radial-gradient(circle at top, #1b2a3f 0, #050509 45%, #020208 100%);
+            color: #f5f5f5;
+            display: flex;
+            height: 100vh;
+        }
+
+        #sidebar {
+            width: 230px;
+            background: rgba(5, 7, 12, 0.95);
+            border-right: 1px solid #1f2933;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        #avatar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #avatar-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00e0ff 0, #0070ff 40%, #02040a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2.2s infinite ease-in-out;
+        }
+
+        #avatar-face {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #05070c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00e0ff;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 224, 255, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 0 18px 10px rgba(0, 224, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 224, 255, 0);
+            }
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7b8ba5;
+            margin-bottom: 6px;
+        }
+
+        .mode-list,
+        .context-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pill {
+            padding: 8px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            border: 1px solid #1f2933;
+            background: #05070c;
+            color: #e5e7eb;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+
+        button.pill {
+            width: 100%;
+            font: inherit;
+            background: #05070c;
+            border: 1px solid #1f2933;
+            color: #e5e7eb;
+            padding: 8px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        button.pill:hover {
+            background: #0f1419;
+            border-color: #2d3a4a;
+        }
+
+        .pill span.label {
+            color: #e5e7eb;
+        }
+
+        .history-item {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            margin-bottom: 8px;
+            color: #d1d5db;
+            background: rgba(15, 23, 42, 0.8);
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pill span.sub {
+            color: #6b7280;
+            font-size: 11px;
+        }
+
+        .pill.active {
+            border-color: #00e0ff;
+            background: linear-gradient(90deg, #04101c, #041f33);
+        }
+
+        #main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 18px 20px;
+        }
+
+        #chat {
+            flex: 1;
+            background: rgba(5, 7, 12, 0.9);
+            border-radius: 14px;
+            border: 1px solid #1f2933;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .msg-user,
+        .msg-yem {
+            max-width: 70%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .msg-user {
+            margin-left: auto;
+            background: linear-gradient(135deg, #0078ff, #00e0ff);
+            color: #f9fafb;
+        }
+
+        .msg-yem {
+            background: #0b1019;
+            border-left: 3px solid #00e0ff;
+        }
+
+        #inputRow {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        #msg {
+            flex: 1;
+            border-radius: 999px;
+            border: 1px solid #1f2933;
+            padding: 10px 14px;
+            background: #05070c;
+            color: #f9fafb;
+            resize: none;
+            height: 46px;
+            font-size: 14px;
+        }
+
+        #sendBtn {
+            width: 110px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #00e0ff, #0078ff);
+            color: #020617;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #right {
+            width: 260px;
+            border-left: 1px solid #1f2933;
+            background: rgba(5, 7, 12, 0.96);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid #1f2933;
+            display: inline-block;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+
+        #history {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .history-item {
+            position: relative;
+            overflow: visible !important;
+        }
+
+        #history,
+        #history-list {
+            overflow: visible !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="sidebar">
+        <div id="avatar">
+            <div id="avatar-circle">
+                <div id="avatar-face">Y</div>
+            </div>
+            <div style="font-size:13px;color:#e5e7eb;">Yem</div>
+            <div style="font-size:11px;color:#6b7280;">Local multi-AI</div>
+        </div>
+
+        <div>
+            <div class="section-title">AI Mode</div>
+            <div class="mode-list">
+                <div class="pill active" data-mode="auto"><span class="label">Auto</span><span class="sub">Smart
+                        choice</span></div>
+                <div class="pill" data-mode="deepseek-r1:7b"><span class="label">DeepSeek</span><span
+                        class="sub">Reasoning</span></div>
+                <div class="pill" data-mode="qwen2.5:3b"><span class="label">Qwen</span><span class="sub">Structure &
+                        Writing</span></div>
+                <div class="pill" data-mode="llama3.2:3b"><span class="label">Llama</span><span
+                        class="sub">Creativity</span></div>
+                <div class="pill" data-mode="mistral:7b"><span class="label">Mistral</span><span class="sub">Math &
+                        Calculation</span></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-title">Context</div>
+            <div class="context-list">
+                <div class="pill" data-context="default"><span class="label">Normal</span></div>
+                <div class="pill" data-context="project"><span class="label">Project</span><span class="sub">Code /
+                        Technical</span></div>
+                <div class="pill" data-context="creative"><span class="label">Creative</span><span class="sub">Stories /
+                        Ideas</span></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="section-title">Plugins</div>
+            <div class="context-list">
+                <div class="pill" onclick="plugin_clearChat()"><span class="label">Clear History</span></div>
+                <div class="pill" onclick="plugin_copyLast()"><span class="label">Copy Last Reply</span></div>
+                <div class="pill" onclick="plugin_insertDate()"><span class="label">Insert Date</span></div>
+                <button id="newChatBtn" class="pill" type="button">New conversation</button>
+                <div style="margin-top:8px;">
+                    <label style="font-size:12px;color:#9ca3af;"><input id="fastToggle" type="checkbox"
+                            style="margin-right:6px;">Fast replies</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="main">
+        <div id="chat"></div>
+        <div id="inputRow">
+            <textarea id="msg" placeholder="Talk to Yem..."></textarea>
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <div id="right">
+        <div class="section-title">History</div>
+        <div id="history"></div>
+        <div class="section-title">Tags</div>
+        <div>
+            <span class="tag">Project</span>
+            <span class="tag">Creative</span>
+            <span class="tag">thinking</span>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = "auto";
+        let currentContext = "default";
+        let chatHistory = [];
+        let sessionHistory = [];
+
+        function loadSessionHistory() {
+            try {
+                const raw = localStorage.getItem('sessionHistory');
+                return raw ? JSON.parse(raw) : [];
+            } catch (err) {
+                // Te donnera le vrai message d'erreur (ex: "Failed to fetch" ou l'erreur renvoyée par le serveur)
+                const errorMsg = `❌ Erreur : ${err.message || err}`;
+                chatHistory.push({ type: "yem", text: errorMsg });
+                renderChatHistory();
+                console.error("Détails de l'erreur :", err);
+                return [];
+            }
+        }
+
+        function saveSessionHistory() {
+            try {
+                localStorage.setItem('sessionHistory', JSON.stringify(sessionHistory));
+            } catch (err) {
+                console.error('Error saving session history:', err);
+            }
+        }
+
+        async function loadAppData() {
+            try {
+                const prefs = await window.yemAPI.loadPreferences();
+                currentMode = prefs.mode || "auto";
+                currentContext = prefs.context || "default";
+
+                chatHistory = await window.yemAPI.loadHistory();
+                sessionHistory = loadSessionHistory();
+                renderChatHistory();
+                updateHistoryPanel();
+                updateActivePills();
+            } catch (err) {
+                console.error("Error loading app data:", err);
+            }
+        }
+
+        function updateActivePills() {
+            document.querySelectorAll(".mode-list .pill").forEach(p => {
+                p.classList.toggle("active", p.dataset.mode === currentMode);
+            });
+            document.querySelectorAll(".context-list .pill").forEach(p => {
+                if (p.dataset.context) {
+                    p.classList.toggle("active", p.dataset.context === currentContext);
+                }
+            });
+        }
+
+        function renderChatHistory() {
+            const chat = document.getElementById("chat");
+            chat.innerHTML = "";
+            chatHistory.forEach(msg => {
+                const msgDiv = document.createElement("div");
+                msgDiv.className = msg.type === "user" ? "msg-user" : "msg-yem";
+                if (msg.type === "yem") {
+                    msgDiv.innerHTML = `<strong>Yem:</strong><br>${msg.text}`;
+                } else {
+                    msgDiv.textContent = msg.text;
+                }
+                chat.appendChild(msgDiv);
+            });
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function saveChatHistory() {
+            try { window.yemAPI.saveHistory(chatHistory); } catch (err) { console.error("Error saving history:", err); }
+        }
+
+        function savePreferences() {
+            try { window.yemAPI.savePreferences({ mode: currentMode, context: currentContext }); } catch (err) { console.error("Error saving preferences:", err); }
+        }
+
+        document.querySelectorAll(".mode-list .pill").forEach(p => {
+            p.addEventListener("click", () => { currentMode = p.dataset.mode; updateActivePills(); savePreferences(); });
+        });
+
+        document.querySelectorAll(".context-list .pill").forEach(p => {
+            if (p.dataset.context) {
+                p.addEventListener("click", () => { currentContext = p.dataset.context; updateActivePills(); savePreferences(); });
+            }
+        });
+
+        async function sendMessage() {
+            const textarea = document.getElementById("msg");
+            const text = textarea.value.trim();
+            if (!text) return;
+
+            chatHistory.push({ type: "user", text });
+            renderChatHistory();
+            textarea.value = "";
+            saveChatHistory();
+
+            const prompt = currentContext === "project" ? "[PROJECT MODE] " + text : currentContext === "creative" ? "[CREATIVE MODE] " + text : text;
+
+            try {
+                const toggle = document.getElementById('fastToggle');
+                const toggled = !!(toggle && toggle.checked);
+                const autoFast = (currentContext !== 'project' && text.length < 200);
+                const fast = toggled || autoFast;
+
+                const streamRes = await fetch("http://localhost:5001/yem/stream", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt, mode: currentMode, quick: !!fast })
+                });
+
+                if (!streamRes.ok) throw new Error('Stream request failed');
+
+                // CORRECTION : Détection d'une réponse au format JSON brut (comme l'image générée par Flux)
+                const contentType = streamRes.headers.get("content-type");
+                if (contentType && contentType.includes("application/json")) {
+                    const data = await streamRes.json();
+                    if (data.image) {
+                        const chat = document.getElementById('chat');
+                        const msgDiv = document.createElement('div');
+                        msgDiv.className = 'msg-yem';
+                        msgDiv.innerHTML = `<strong>Yem:</strong><br><img src="data:image/png;base64,${data.image}" style="max-width:100%; border-radius:10px; margin-top:8px;" />`;
+                        chat.appendChild(msgDiv);
+                        chat.scrollTop = chat.scrollHeight;
+
+                        chatHistory.push({ type: 'yem', text: `<img src="data:image/png;base64,${data.image}" style="max-width:100%; border-radius:10px;" />` });
+                        saveChatHistory();
+                        updateHistoryPanel();
+                        return;
+                    }
+                }
+
+                // Traitement standard du flux de texte épuré
+                const chat = document.getElementById('chat');
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'msg-yem';
+                msgDiv.innerHTML = `<strong>Yem:</strong><br><span class="streaming"></span>`;
+                chat.appendChild(msgDiv);
+                chat.scrollTop = chat.scrollHeight;
+
+                const span = msgDiv.querySelector('.streaming');
+                const reader = streamRes.body.getReader();
+                const decoder = new TextDecoder();
+                let full = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    const chunk = decoder.decode(value, { stream: true });
+                    full += chunk;
+                    span.textContent = full;
+                    chat.scrollTop = chat.scrollHeight;
+                }
+
+                chatHistory.push({ type: 'yem', text: full });
+                saveChatHistory();
+                updateHistoryPanel();
+            } catch (err) {
+                const errorMsg = "❌ Error: Make sure the backend is running (npm run backend)";
+                chatHistory.push({ type: "yem", text: errorMsg });
+                renderChatHistory();
+                console.error("API Error:", err);
+            }
+        }
+
+        document.getElementById("sendBtn").addEventListener("click", sendMessage);
+        document.getElementById("msg").addEventListener("keydown", e => {
+            if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+        });
+
+        function plugin_clearChat() {
+            if (confirm("Are you sure you want to clear all history?")) {
+                chatHistory = [];
+                document.getElementById("chat").innerHTML = "";
+                document.getElementById("history").innerHTML = "";
+                saveChatHistory();
+            }
+
+        }
+
+        function plugin_copyLast() {
+            const lastYemMsg = chatHistory.filter(m => m.type === "yem").pop();
+            if (!lastYemMsg) { alert("No Yem message to copy"); return; }
+            navigator.clipboard.writeText(lastYemMsg.text).then(() => { alert("✅ Copied to clipboard!"); });
+        }
+
+        function plugin_insertDate() {
+            const textarea = document.getElementById("msg");
+            textarea.value += ` [${new Date().toLocaleString("en-US")}] `;
+            textarea.focus();
+        }
+
+        function getCurrentSessionTitle() {
+            const firstUser = chatHistory.find(m => m.type === 'user');
+            return firstUser ? firstUser.text.substring(0, 50) : 'Untitled conversation';
+        }
+
+        function updateHistoryPanel() {
+            // S'adapte à l'ID de ton conteneur d'historique (history ou history-list)
+            const historyContainer = document.getElementById("history") || document.getElementById("history-list");
+            if (!historyContainer) return;
+            historyContainer.innerHTML = "";
+
+            // Tri automatique : Les conversations épinglées (pinned) restent en haut
+            sessionHistory.sort((a, b) => {
+                if (a.pinned && !b.pinned) return -1;
+                if (!a.pinned && b.pinned) return 1;
+                return b.timestamp - a.timestamp;
+            });
+
+            sessionHistory.forEach((session, index) => {
+                // 1. Conteneur principal de la ligne
+                const sessionDiv = document.createElement('div');
+                sessionDiv.className = 'history-item';
+                sessionDiv.style.cssText = `
+                    display: flex; justify-content: space-between; align-items: center;
+                    padding: 8px 10px; margin: 5px 0; border-radius: 6px;
+                    background: rgba(255, 255, 255, 0.04); position: relative; cursor: pointer;
+                `;
+
+                // Au survol, on change légèrement le fond
+                sessionDiv.onmouseenter = () => sessionDiv.style.background = 'rgba(255, 255, 255, 0.08)';
+                sessionDiv.onmouseleave = () => sessionDiv.style.background = 'rgba(255, 255, 255, 0.04)';
+
+                // 2. Texte du titre (cliquable pour charger)
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = (session.pinned ? "📌 " : "") + session.title;
+                titleSpan.style.cssText = 'flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;';
+                titleSpan.onclick = () => restoreSession(index);
+
+                // 3. Bouton trois points
+                const menuBtn = document.createElement('button');
+                menuBtn.innerHTML = '⋮';
+                menuBtn.style.cssText = 'background: none; border: none; color: #aaa; cursor: pointer; padding: 0 6px; font-size: 16px; font-weight: bold;';
+
+                // 4. Le Menu Déroulant (Dropdown)
+                const dropdown = document.createElement('div');
+                dropdown.className = 'history-dropdown';
+                dropdown.style.cssText = `
+                display: none; position: absolute; right: 10px; top: 32px;
+                background: #111827; border: 1px solid #374151; border-radius: 6px;
+                z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.6); width: 170px; overflow: hidden;
+             `;
+
+                // Fonction interne pour créer facilement les options du menu
+                const createOption = (text, icon, onClickAction) => {
+                    const opt = document.createElement('div');
+                    opt.innerHTML = `<span style="margin-right: 8px;">${icon}</span>${text}`;
+                    opt.style.cssText = 'padding: 8px 12px; cursor: pointer; font-size: 13px; color: #e5e7eb; transition: background 0.2s;';
+                    opt.onmouseenter = () => opt.style.background = '#1f2937';
+                    opt.onmouseleave = () => opt.style.background = 'none';
+                    opt.onclick = (e) => {
+                        e.stopPropagation(); // Évite de charger la conversation par erreur
+                        dropdown.style.display = 'none';
+                        onClickAction();
+                    };
+                    return opt;
+                };
+
+                // --- OPTION 1 : PIN / UNPIN ---
+                dropdown.appendChild(createOption(session.pinned ? "Unpin" : "Pin", "📌", () => {
+                    session.pinned = !session.pinned;
+                    saveSessionHistory();
+                    updateHistoryPanel();
+                }));
+
+                // --- OPTION 2 : RENAME ---
+                dropdown.appendChild(createOption("Rename", "✏️", () => {
+                    const newName = prompt("Changer le titre de la conversation :", session.title);
+                    if (newName && newName.trim() !== "") {
+                        session.title = newName.trim();
+                        saveSessionHistory();
+                        updateHistoryPanel();
+                    }
+                    document.getElementById("msg")?.focus(); // Force le focus pour éviter le bug de blocage
+                }));
+
+                // --- OPTION 3 : SUMMARIZE IN A PAGE ---
+                dropdown.appendChild(createOption("Summarize in a page", "📝", async () => {
+                    restoreSession(index); // On charge d'abord la conversation à l'écran
+                    const textarea = document.getElementById("msg");
+                    if (textarea) {
+                        textarea.value = "Peux-tu me faire un résumé complet de cette conversation sur une seule page ?";
+                        textarea.focus();
+                        // Déclenche automatiquement le clic sur ton bouton d'envoi
+                        const sendBtn = document.getElementById("sendBtn") || document.querySelector(".send-btn");
+                        if (sendBtn) sendBtn.click();
+                    }
+                }));
+
+                // --- OPTION 4 : DELETE ---
+                dropdown.appendChild(createOption("Delete", "🗑️", () => {
+                    if (confirm("Supprimer définitivement cette conversation ?")) {
+                        sessionHistory.splice(index, 1);
+                        saveSessionHistory();
+                        updateHistoryPanel();
+
+                        // Si la conversation supprimée était celle affichée, on vide l'écran
+                        chatHistory = [];
+                        document.getElementById("chat").innerHTML = "";
+                    }
+                    document.getElementById("msg")?.focus(); // Force le retour du curseur ici aussi
+                }));
+
+                // Logique d'ouverture/fermeture du menu au clic sur les 3 points
+                menuBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    // Ferme tous les autres menus ouverts avant d'ouvrir celui-ci
+                    document.querySelectorAll('.history-dropdown').forEach(d => {
+                        if (d !== dropdown) d.style.display = 'none';
+                    });
+                    dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+                };
+
+                // Assemblage des éléments
+                sessionDiv.appendChild(titleSpan);
+                sessionDiv.appendChild(menuBtn);
+                sessionDiv.appendChild(dropdown);
+                historyContainer.appendChild(sessionDiv);
+            });
+
+            // Affiche la discussion en cours tout en bas s'il y a des messages non sauvegardés
+            if (chatHistory.length) {
+                const currentDiv = document.createElement('div');
+                currentDiv.style.cssText = 'padding: 8px 10px; color: #6b7280; font-style: italic; font-size: 13px;';
+                currentDiv.textContent = `• Current: ${getCurrentSessionTitle()}...`;
+                historyContainer.appendChild(currentDiv);
+            }
+        }
+
+        // Sécurité : Ferme les menus si on clique n'importe où ailleurs sur l'application
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.history-dropdown').forEach(d => d.style.display = 'none');
+        });
+
+        function restoreSession(index) {
+            const session = sessionHistory[index];
+            if (!session) return;
+            chatHistory = session.messages.slice();
+            renderChatHistory();
+        }
+
+        function newChat() {
+            if (chatHistory.length > 0) {
+                sessionHistory.unshift({ title: getCurrentSessionTitle(), timestamp: Date.now(), messages: chatHistory.slice() });
+                saveSessionHistory();
+            }
+            chatHistory = [];
+            document.getElementById("chat").innerHTML = "";
+            document.getElementById("msg").value = "";
+            currentContext = "default"; currentMode = "auto";
+            updateActivePills(); savePreferences(); updateHistoryPanel(); saveChatHistory();
+        }
+
+        document.getElementById("newChatBtn").addEventListener("click", newChat);
+        window.addEventListener("DOMContentLoaded", loadAppData);
+    </script>
+</body>
+
+</html>

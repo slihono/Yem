@@ -1,0 +1,24 @@
+{
+  "name": "yem-app",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run backend\" \"electron .\"",
+    "backend": "node backend.js",
+    "build": "echo \"Build configured\""
+  },
+  "keywords": [],
+  "author": "Seneve Lihono",
+  "license": "ISC",
+  "description": "Yem - Multi-IA locale chat application",
+  "dependencies": {
+    "electron": "^41.7.1",
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
